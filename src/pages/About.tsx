@@ -92,8 +92,8 @@ const managementTeam = [
 ];
 
 const roadmap = [
-  { year: '2023', status: 'Foundation', title: 'Started Keen For Business', done: true },
-  { year: '2024', status: 'Expansion', title: 'Minchi Apps joins the platform', done: true },
+  { year: '2023', status: 'Started', title: 'Keen For Business', done: true },
+  { year: '2024', status: 'Partnerd', title: 'US Company', done: true },
   { year: '2025', status: 'Growth', title: 'Minchi Pro opens the network', done: true },
   { year: '2026', status: 'Next up', title: 'Minchi AI comes alive', done: false, next: true },
   { year: '2027', status: 'Planned', title: 'One connected experience', done: false },
