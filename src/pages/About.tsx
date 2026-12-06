@@ -93,8 +93,8 @@ const managementTeam = [
 
 const roadmap = [
   { year: '2023', status: 'Keen For Business', title: 'The Beginning', done: true },
-  { year: '2024', status: 'Partnerd', title: 'US POS Company', done: true },
-  { year: '2025', status: 'Incorporated', title: 'Keenfor (Pvt) Ltd', done: true },
+  { year: '2024', status: 'US POS Company', title: 'Partnerd', done: true },
+  { year: '2025', status: 'Keenfor (Pvt) Ltd', title: 'Incorporated', done: true },
   { year: '2026', status: 'Platform Development', title: 'Minchi Business', done: true },
   { year: '2026', status: 'Ecosystem Expansion', title: 'Minchi Apps', done: true },
   { year: '2028', status: 'Intelligence', title: 'Minchi AI', done: true },
