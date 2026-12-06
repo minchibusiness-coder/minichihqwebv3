@@ -429,32 +429,12 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-4">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              {
-                phase: 'Days 1–15',
-                title: 'Listen & map',
-                icon: Users,
-                points: ['We sit with your team and learn how your business really runs', 'Map every record, document and daily routine — as-is, judgement free', 'A tailored onboarding plan built around your operations, not a template'],
-              },
-              {
-                phase: 'Days 16–45',
-                title: 'Set up & absorb',
-                icon: ShieldCheck,
-                points: ['Minchi Apps installed and tuned to your menu, stock and staff flows', 'Our team starts gathering and organising your existing records', 'Your staff keep serving customers — we handle the system behind them'],
-              },
-              {
-                phase: 'Days 46–75',
-                title: 'Run & refine',
-                icon: LineChart,
-                points: ['Daily operations flow through Minchi while our team verifies everything', 'First organised reports reach your hands — clear, complete, current', 'Fine-tuning with your feedback; professionals get audit-ready records'],
-              },
-              {
-                phase: 'Days 76–90',
-                title: 'Own the clarity',
-                icon: Sparkles,
-                points: ['Full handover: every sale, bill and document organised in one place', 'Owner-level reporting and AI-ready insight on your own data', 'Your business runs refreshed — same operation, complete clarity'],
-              },
+              { phase: 'Days 1–15', title: 'Listen & map', desc: 'We learn how your business really runs.', icon: Users },
+              { phase: 'Days 16–45', title: 'Set up & absorb', desc: 'Systems in place while your team keeps working.', icon: ShieldCheck },
+              { phase: 'Days 46–75', title: 'Run & refine', desc: 'Operations flow through Minchi, reports begin.', icon: LineChart },
+              { phase: 'Days 76–90', title: 'Own the clarity', desc: 'Everything organised, in one place, yours.', icon: Sparkles },
             ].map((p, i) => (
               <Reveal key={p.phase} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
                 <div className="group relative flex h-full flex-col rounded-3xl bg-white border border-navy-100 p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]">
@@ -465,16 +445,7 @@ export default function Home() {
                     <span className="font-display text-xs font-bold uppercase tracking-[0.14em] gradient-brand-text">{p.phase}</span>
                   </div>
                   <h3 className="mt-5 font-display text-xl font-semibold text-navy-800">{p.title}</h3>
-                  <ul className="mt-4 flex-1 space-y-3">
-                    {p.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-sm leading-relaxed text-navy-500">
-                        <span className="mt-1.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-navy-50">
-                          <Check className="h-2.5 w-2.5 text-navy-800" />
-                        </span>
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-500">{p.desc}</p>
                 </div>
               </Reveal>
             ))}
