@@ -98,6 +98,9 @@ const roadmap = [
   { year: '2026', status: 'Next up', title: 'Minchi AI comes alive', done: false, next: true },
   { year: '2027', status: 'Planned', title: 'One connected experience', done: false },
   { year: '2028', status: 'Planned', title: 'Scaling beyond borders', done: false },
+    { year: '2026', status: 'Next up', title: 'Minchi AI comes alive', done: false, next: true },
+  { year: '2027', status: 'Planned', title: 'One connected experience', done: false },
+  { year: '2028', status: 'Planned', title: 'Scaling beyond borders', done: false },
 ];
 
 export default function About() {
