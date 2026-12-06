@@ -406,6 +406,97 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== Transformed in 90 days ===== */}
+      <section className="relative py-24 lg:py-32 bg-navy-50/40 overflow-hidden">
+        <div className="absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-orange opacity-[0.05] blur-3xl" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500">
+                <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
+                90 days to transformed
+              </span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-6 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                We transform your business in <span className="gradient-brand-text">90 days</span> — step by step, seamlessly.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
+                No disruption. No downtime. No retraining marathons. Our team works alongside yours, quietly taking over the information burden while your business keeps running exactly as it does today — doors open, guests served, sales recorded. By day 90, your business runs on organised information without you ever having pressed pause.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-4">
+            {[
+              {
+                phase: 'Days 1–15',
+                title: 'Listen & map',
+                icon: Users,
+                points: ['We sit with your team and learn how your business really runs', 'Map every record, document and daily routine — as-is, judgement free', 'A tailored onboarding plan built around your operations, not a template'],
+              },
+              {
+                phase: 'Days 16–45',
+                title: 'Set up & absorb',
+                icon: ShieldCheck,
+                points: ['Minchi Apps installed and tuned to your menu, stock and staff flows', 'Our team starts gathering and organising your existing records', 'Your staff keep serving customers — we handle the system behind them'],
+              },
+              {
+                phase: 'Days 46–75',
+                title: 'Run & refine',
+                icon: LineChart,
+                points: ['Daily operations flow through Minchi while our team verifies everything', 'First organised reports reach your hands — clear, complete, current', 'Fine-tuning with your feedback; professionals get audit-ready records'],
+              },
+              {
+                phase: 'Days 76–90',
+                title: 'Own the clarity',
+                icon: Sparkles,
+                points: ['Full handover: every sale, bill and document organised in one place', 'Owner-level reporting and AI-ready insight on your own data', 'Your business runs refreshed — same operation, complete clarity'],
+              },
+            ].map((p, i) => (
+              <Reveal key={p.phase} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+                <div className="group relative flex h-full flex-col rounded-3xl bg-white border border-navy-100 p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
+                      <p.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
+                    </span>
+                    <span className="font-display text-xs font-bold uppercase tracking-[0.14em] gradient-brand-text">{p.phase}</span>
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-semibold text-navy-800">{p.title}</h3>
+                  <ul className="mt-4 flex-1 space-y-3">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5 text-sm leading-relaxed text-navy-500">
+                        <span className="mt-1.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-navy-50">
+                          <Check className="h-2.5 w-2.5 text-navy-800" />
+                        </span>
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={2}>
+            <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-3xl bg-navy-800 px-8 py-8 sm:flex-row">
+              <p className="max-w-xl text-center font-display text-xl font-semibold text-white sm:text-left">
+                Day 1 to day 90: your business never stops. <span className="gradient-brand-text">The chaos does.</span>
+              </p>
+              <Link
+                to="/contact"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
+              >
+                Start your 90 days
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ===== Premium partnership proposition ===== */}
       <section className="relative py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">

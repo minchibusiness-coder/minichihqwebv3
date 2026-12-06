@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Briefcase, TrendingUp } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Briefcase, TrendingUp } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
@@ -22,18 +22,27 @@ const values = [
 
 const teamGroups = [
   {
+    id: 'team-create',
     icon: Cpu,
     name: 'Create Team',
+    leaderId: 'leader-cio',
+    leaderName: 'the CIO',
     desc: 'Engineers and product builders who design and maintain the Minchi platform — the systems that collect, process and organise business information.',
   },
   {
+    id: 'team-operate',
     icon: BriefcaseIcon,
-    name: 'OperateTteam',
+    name: 'Operate Team',
+    leaderId: 'leader-coo',
+    leaderName: 'the COO',
     desc: 'Information professionals who work directly with businesses: gathering records, verifying data and preparing the reports Minchi is known for.',
   },
   {
+    id: 'team-accelerate',
     icon: Handshake,
     name: 'Accelerate Team',
+    leaderId: 'leader-cro',
+    leaderName: 'the CRO',
     desc: 'Growth professionals who connect Minchi with businesses, build meaningful partnerships and turn market opportunities into customers.',
   },
 ];
@@ -52,24 +61,31 @@ const managementTeam = [
     name: 'Founder & CEO',
     role: 'Chief Executive Officer',
     icon: 'crown',
+    isCEO: true,
     bio: 'Sets the vision and overall direction of Minchi — bringing technology and professional services together to refresh how businesses manage information.',
   },
   {
     name: 'COO',
     role: 'Chief Operating Officer',
     icon: 'compass',
+    leaderId: 'leader-coo',
+    leads: 'team-operate',
     bio: 'Leads day-to-day operations and the information processing team, ensuring every business receives consistent, high-quality service.',
   },
   {
     name: 'CIO',
     role: 'Chief Information Officer',
     icon: 'cpu',
+    leaderId: 'leader-cio',
+    leads: 'team-create',
     bio: 'Oversees the technology platform and AI capabilities — the systems that collect, process and organise business information at scale.',
   },
   {
     name: 'CRO',
     role: 'Chief Revenue Officer',
     icon: 'trending',
+    leaderId: 'leader-cro',
+    leads: 'team-accelerate',
     open: true,
     bio: 'Leads growth, partnerships and revenue as Minchi scales into its next chapter.',
   },
@@ -79,7 +95,7 @@ const roadmap = [
   { year: '2023', status: 'Foundation', title: 'Minchi Business is born', done: true },
   { year: '2024', status: 'Expansion', title: 'Minchi Apps joins the platform', done: true },
   { year: '2025', status: 'Growth', title: 'Minchi Pro opens the network', done: true },
-  { year: '2026', status: 'Next up', title: 'Minchi AI comes alive', done: false },
+  { year: '2026', status: 'Next up', title: 'Minchi AI comes alive', done: false, next: true },
   { year: '2027', status: 'Planned', title: 'One connected experience', done: false },
   { year: '2028', status: 'Planned', title: 'Scaling beyond borders', done: false },
 ];
@@ -198,48 +214,63 @@ export default function About() {
             </Reveal>
           </div>
 
-          <div className="relative mt-12">
-            <div className="absolute top-0 bottom-0 left-4 w-px bg-navy-100 sm:left-1/2 sm:-translate-x-px" aria-hidden />
-            <div className="space-y-6">
-              {roadmap.map((m, i) => (
-                <Reveal key={m.year} delay={((i % 3) + 1) as 1 | 2 | 3}>
-                  <div
-                    className={`relative flex gap-6 sm:w-1/2 ${
-                      i % 2 === 0
-                        ? 'sm:pr-12 sm:text-right sm:flex-row-reverse'
-                        : 'sm:ml-auto sm:pl-12'
-                    } pl-12 sm:pl-0 ${i % 2 !== 0 ? 'sm:pl-12' : ''}`}
-                  >
-                    <span
-                      className={`absolute left-4 top-1.5 flex h-3 w-3 -translate-x-1/2 items-center justify-center sm:top-2 ${
-                        i % 2 === 0 ? 'sm:left-full' : 'sm:left-0'
-                      }`}
-                      aria-hidden
-                    >
-                      <span className={`h-3 w-3 rounded-full ${m.done ? 'gradient-brand' : 'border-2 border-navy-300 bg-white'}`} />
+          <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {roadmap.map((m, i) => (
+              <Reveal key={m.year} delay={((i % 3) + 1) as 1 | 2 | 3}>
+                <div
+                  className={`group relative h-full overflow-hidden rounded-3xl p-8 transition-all duration-500 hover:-translate-y-1 ${
+                    m.done
+                      ? 'bg-navy-800 text-white shadow-[0_24px_60px_-20px_rgba(21,22,42,0.35)]'
+                      : m.next
+                        ? 'bg-white border-2 border-brand-orange/40 shadow-[0_24px_60px_-24px_rgba(255,92,26,0.35)]'
+                        : 'bg-white border border-navy-100 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)]'
+                  }`}
+                >
+                  {m.done && <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />}
+                  {m.next && (
+                    <span className="absolute top-6 right-6 rounded-full gradient-brand px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+                      Next up
                     </span>
-                    <div
-                      className={`w-full rounded-2xl px-6 py-4 transition-all duration-500 ${
-                        m.done
-                          ? 'bg-white border border-navy-100 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)]'
-                          : 'bg-navy-50/60 border border-dashed border-navy-200'
-                      }`
-                    }
-                    >
-                      <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                        <div className="flex items-center gap-3">
-                          <span className={`inline-flex items-center rounded-full px-3 py-0.5 text-xs font-semibold tracking-wide ${m.done ? 'bg-navy-50 text-navy-700' : 'bg-white text-navy-400 border border-navy-100'}`}>
-                            {m.year} · {m.status}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-lg font-semibold text-navy-800">{m.title}</h3>
-                      </div>
+                  )}
+                  <div className="relative">
+                    <span className={`font-display text-5xl font-bold tracking-tightest ${m.done ? 'text-white/90' : m.next ? 'gradient-brand-text' : 'text-navy-200'}`}>
+                      {m.year}
+                    </span>
+                    <p className={`mt-3 text-xs font-semibold uppercase tracking-[0.18em] ${m.done ? 'text-navy-300' : 'text-navy-400'}`}>
+                      {m.status}
+                    </p>
+                    <h3 className={`mt-2 font-display text-xl font-semibold tracking-tightest ${m.done ? 'text-white' : 'text-navy-800'}`}>
+                      {m.title}
+                    </h3>
+                    <div className="mt-6 flex items-center gap-2">
+                      {roadmap.map((x, xi) => (
+                        <span
+                          key={x.year}
+                          className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
+                            xi < i ? 'bg-navy-800' : xi === i ? (m.done ? 'gradient-brand' : 'gradient-brand') : m.done || m.next ? 'bg-navy-100' : 'bg-navy-100'
+                          }`}
+                          aria-hidden
+                        />
+                      ))}
                     </div>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
+          <Reveal>
+            <div className="mt-10 flex flex-wrap items-center gap-6 text-xs font-medium text-navy-400">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-sm bg-navy-800" aria-hidden /> Delivered
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-sm gradient-brand" aria-hidden /> In progress
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-sm border border-navy-200 bg-white" aria-hidden /> Planned
+              </span>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -262,16 +293,50 @@ export default function About() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {managementTeam.map((m, i) => (
-              <Reveal key={m.name} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
-                <div className="group relative h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
+          {/* CEO featured on top */}
+          <div className="mt-14">
+            <Reveal>
+              <div className="relative overflow-hidden rounded-3xl bg-navy-800 p-8 lg:p-10">
+                <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
+                <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10">
+                    <Crown className="h-9 w-9 text-brand-orange" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="font-display text-2xl font-semibold text-white">Founder & CEO</h3>
+                      <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-navy-200">
+                        Chief Executive Officer
+                      </span>
+                    </div>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-navy-200">
+                      Sets the vision and overall direction of Minchi — bringing technology and professional services together to refresh how businesses manage information.
+                    </p>
+                  </div>
+                  <a
+                    href="#leader-coo"
+                    className="group/lnk inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:gap-3 hover:bg-white/10"
+                  >
+                    Meet the chiefs
+                    <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover/lnk:translate-y-0.5" />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* COO, CIO, CRO second layer */}
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {managementTeam.filter((m) => !m.isCEO).map((m) => (
+              <Reveal key={m.name}>
+                <div
+                  id={m.id}
+                  className="group relative h-full scroll-mt-32 rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1"
+                >
                   <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
-                    {m.icon === 'crown' && <Crown className="h-8 w-8 text-brand-orange transition-colors duration-300" />}
                     {m.icon === 'compass' && <Compass className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
                     {m.icon === 'cpu' && <Cpu className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
                     {m.icon === 'trending' && <TrendingUp className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
-                    {m.icon === 'handshake' && <Handshake className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
                   </div>
                   {m.open && (
                     <span className="absolute top-8 right-8 rounded-full border border-navy-100 bg-navy-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-navy-400">
@@ -281,6 +346,13 @@ export default function About() {
                   <h3 className="font-display text-lg font-semibold text-navy-800">{m.name}</h3>
                   <p className="mt-1 text-sm font-semibold gradient-brand-text">{m.role}</p>
                   <p className="mt-3 text-sm leading-relaxed text-navy-500">{m.bio}</p>
+                  <a
+                    href={`#${m.leads}`}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3"
+                  >
+                    Leads the {m.leads === 'team-operate' ? 'Operate Team' : m.leads === 'team-create' ? 'Create Team' : 'Accelerate Team'}
+                    <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                  </a>
                 </div>
               </Reveal>
             ))}
@@ -307,14 +379,21 @@ export default function About() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+      <div className="mt-14 grid gap-6 lg:grid-cols-3">
             {teamGroups.map((t, i) => (
               <Reveal key={t.name} delay={(i + 1) as 1 | 2 | 3}>
-                <div className="group relative h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
+                <div id={t.id} className="group relative h-full scroll-mt-32 rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)]">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
                     <t.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
                   </div>
                   <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">{t.name}</h3>
+                  <a
+                    href={`#${t.leaderId}`}
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-400 transition-all duration-300 hover:gap-2.5 hover:text-navy-800"
+                  >
+                    Led by {t.leaderName}
+                    <ArrowUp className="h-3.5 w-3.5" />
+                  </a>
                   <p className="mt-3 text-sm leading-relaxed text-navy-500">{t.desc}</p>
                 </div>
               </Reveal>

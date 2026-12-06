@@ -4,33 +4,36 @@
 
 - Project is "Minchi" — a product ecosystem with a multi-page marketing site (Vite + React) covering: Home, About, Business, Apps, Pro, AI, Serve, Contact.
 - Audience: visitors exploring the Minchi product suite; About tells the company/product evolution story; Contact collects inquiries.
+- Homepage messaging includes a "90 days to transformed" narrative: business transformation in 90 days, step by step, with zero disruption to the client's running business.
 - Roadmap narrative (assistant-authored placeholders, awaiting client confirmation): Business (2023), Apps (2024), Pro (2025), AI (2026), connected experience (2027), scaling beyond borders (2028).
 
 ## Brand personality & voice
 
-- Forward-looking, growth-oriented voice emphasizing step-by-step evolution and a planned future.
+- Forward-looking, growth-oriented voice emphasizing step-by-step evolution, planned future, and "no disruption" onboarding.
 - Friendly UX affordances like a "You are here" badge to orient users within the ecosystem.
 - Team roles shown with "Open position" badges for hiring transparency.
 
 ## Visual design & UX direction
 
-- Brand accent: orange (used for ring highlights on the active card); dark card styling paired with orange ring for emphasis.
-- Shared "Explore the ecosystem" cross-links section (SolutionCrossLinks) on Home, Business, Apps, Pro, AI, Serve. Styling rule: inactive cards are white; only the current page's card is dark with orange ring + "You are here" badge. A previous bug had Apps styled dark by default — fixed; avoid per-card custom dark styling.
-- About roadmap: compact rows (year, status badge, title only — no descriptions); filled vs. dashed indicators for completed vs. planned milestones.
-- About leadership: Founder & CEO positioned first (top-left); CRO card next to CIO, marked "Open position".
-- About sections removed: "Professional network" and "Business. Apps. Pro. One ecosystem." Page flows from team sections into the closing statement.
-- Contact page includes: main form, quick contact cards (WhatsApp, email, "Partner with us" → Minchi Pro), a details strip (response time, hours, audience), and a "Follow Minchi" social block.
+- Brand accent: orange for highlights/current states; dark cards paired with orange ring for emphasis.
+- Shared "Explore the ecosystem" cross-links section (SolutionCrossLinks) on Home, Business, Apps, Pro, AI, Serve. Rule: inactive cards white; only the current page's card is dark with orange ring + "You are here" badge. Avoid per-card custom dark styling (past bug on Apps).
+- About roadmap (redesigned): bold milestone card grid — six cards (2023–2028) with big year, status, milestone title, progress bar. Delivered years dark navy; 2026 highlighted as current "Next up" with orange ring; future years light. Small legend explains color coding. Replaces earlier compact-row layout (client found it unsatisfying).
+- About leadership: Founder & CEO as full-width dark feature card on top; COO, CIO, CRO in a second row of three. CRO keeps "Open position" badge.
+- Leadership ↔ team linking: chief cards have "Leads the …" anchor links scrolling to their team (COO → Operate Team, CIO → Create Team, CRO → Accelerate Team); team cards link back up ("Led by the …"). Implemented via `leaderId`/`leaderName` fields in the data arrays.
+- About sections removed (earlier rounds): "Professional network" and "Business. Apps. Pro. One ecosystem."
+- Contact page reverted to minimal: main form + WhatsApp side panel only. Do not re-add quick contact cards, details strip, or "Follow Minchi" social block.
+- Homepage has a four-phase "90 days" section (after "Why businesses choose Minchi"): Listen & map (1–15), Set up & absorb (16–45), Run & refine (46–75), Own the clarity (76–90), each with three concrete points; closes with "Start your 90 days" CTA. Phase details are assistant placeholders.
 - Content data lives in inline arrays near other page content arrays.
 
 ## Decisions, constraints & rationale
 
-- Reused shared SolutionCrossLinks as single source of truth for cross-page navigation; active state derived from current page/route.
-- Roadmap placed after the MinchiHQ story on About (story → evolution → future).
-- Roadmap compacted to rows to reduce visual weight on About.
-- Contact expanded with extra channels/blocks to increase conversion touchpoints.
+- SolutionCrossLinks is the single source of truth for cross-page navigation; active state derived from current page/route.
+- Roadmap moved to a card grid for stronger visual appeal after client rejected the compact-row timeline.
+- Leadership hierarchy expressed spatially (CEO top, chiefs second layer) and reinforced with bidirectional anchor links to team groups, so org structure and team ownership are discoverable.
+- Contact was deliberately rolled back at client request — keep it lean.
 
 ## Open questions & assumptions
 
-- Roadmap years/themes are placeholders; need client's actual plans.
-- Alternating/compact roadmap layout not visually verified — needs preview check.
-- Active-page detection mechanism (route vs. prop) not explicitly confirmed.
+- Roadmap years/milestones and the 90-day phase copy/details are assistant-authored placeholders; need client confirmation.
+- Redesigned roadmap card grid and leadership link behavior not yet visually verified by the client.
+- Active-page detection mechanism for SolutionCrossLinks (route vs. prop) not explicitly confirmed.

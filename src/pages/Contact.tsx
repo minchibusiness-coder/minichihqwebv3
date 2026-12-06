@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Loader2, Mail, MessageCircle, Users, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Loader2, MessageCircle, Zap } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
-import SocialLinks, { whatsappLink, WHATSAPP_DISPLAY } from '../components/SocialLinks';
+import { whatsappLink, WHATSAPP_DISPLAY } from '../components/SocialLinks';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -220,92 +220,6 @@ export default function Contact() {
                 </div>
               </div>
             </Reveal>
-
-            {/* More ways to reach us */}
-            <section className="relative pb-24 lg:pb-32">
-              <div className="mx-auto max-w-7xl">
-                <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {[
-                    {
-                      icon: MessageCircle,
-                      title: 'WhatsApp us',
-                      body: 'The fastest way to reach a real person. Ask about any Minchi solution, pricing or a live walkthrough.',
-                      action: 'Open WhatsApp',
-                      href: whatsappLink("Hi Minchi! I'd like to learn more about your solutions."),
-                      external: true,
-                    },
-                    {
-                      icon: 'mail' as const,
-                      title: 'Email us',
-                      body: 'Send us the details at your own pace — we read everything and reply within one business day.',
-                      action: CONTACT_EMAIL,
-                      href: `mailto:${CONTACT_EMAIL}`,
-                      external: false,
-                    },
-                    {
-                      icon: 'users' as const,
-                      title: 'Partner with us',
-                      body: 'Accountants, auditors, consultants and advisors — join the Minchi Pro professional network.',
-                      action: 'Explore Minchi Pro',
-                      href: '/pro',
-                      external: false,
-                      internal: true,
-                    },
-                  ].map((c, i) => (
-                    <Reveal key={c.title} delay={((i % 3) + 1) as 1 | 2 | 3}>
-                      <a
-                        href={c.href}
-                        {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="group flex h-full flex-col rounded-3xl border border-navy-100 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)]"
-                      >
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
-                          {c.icon === 'mail' ? (
-                            <Mail className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
-                          ) : c.icon === 'users' ? (
-                            <Users className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
-                          ) : (
-                            <c.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
-                          )}
-                        </span>
-                        <h3 className="mt-5 font-display text-lg font-semibold text-navy-800">{c.title}</h3>
-                        <p className="mt-2 flex-1 text-sm leading-relaxed text-navy-500">{c.body}</p>
-                        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 group-hover:gap-3">
-                          {c.action}
-                          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                      </a>
-                    </Reveal>
-                  ))}
-                </div>
-
-                <Reveal>
-                  <div className="mt-12 rounded-3xl border border-navy-100 bg-navy-50/40 px-8 py-10 sm:px-10">
-                    <div className="grid gap-8 sm:grid-cols-3">
-                      {[
-                        { label: 'Response time', value: 'Within one business day', note: 'Often much faster on WhatsApp' },
-                        { label: 'Hours', value: 'Mon – Sat, 9:00 – 18:00', note: 'Sri Lanka time (GMT+5:30)' },
-                        { label: 'Best for', value: 'Owners, operators & professionals', note: 'Hotels, restaurants, shops and groups' },
-                      ].map((d) => (
-                        <div key={d.label}>
-                          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">{d.label}</p>
-                          <p className="mt-2 font-display text-lg font-semibold text-navy-800">{d.value}</p>
-                          <p className="mt-1 text-sm text-navy-500">{d.note}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-
-                <div className="mt-12 flex flex-col items-center gap-5 text-center">
-                  <Reveal>
-                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-navy-400">Follow Minchi</p>
-                  </Reveal>
-                  <Reveal delay={1}>
-                    <SocialLinks size="lg" className="justify-center [&_a]:border-navy-100 [&_a]:text-navy-600 [&_a:hover]:text-navy-800" />
-                  </Reveal>
-                </div>
-              </div>
-            </section>
           </div>
         </div>
       </section>
