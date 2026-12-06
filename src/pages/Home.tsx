@@ -414,17 +414,17 @@ export default function Home() {
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500">
                 <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
-                30 days to transformed
+                28 days to transformed
               </span>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-6 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                We transform your business in <span className="gradient-brand-text">30 days</span> — step by step, seamlessly.
+                We transform your business in <span className="gradient-brand-text">28 days</span> — step by step, seamlessly.
               </h2>
             </Reveal>
             <Reveal delay={2}>
               <p className="mt-6 text-lg text-navy-500 leading-relaxed">
-                No disruption. No downtime. No retraining marathons. Our team works alongside yours, quietly taking over the information burden while your business keeps running exactly as it does today — doors open, guests served, sales recorded. By day 30, your business runs on organised information without you ever having pressed pause.
+                No disruption. No downtime. No retraining marathons. Our team works alongside yours, quietly taking over the information burden while your business keeps running exactly as it does today — doors open, guests served, sales recorded. By day 28, your business runs on organised information without you ever having pressed pause.
               </p>
             </Reveal>
           </div>
