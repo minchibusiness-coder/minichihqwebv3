@@ -92,14 +92,14 @@ const managementTeam = [
 ];
 
 const roadmap = [
-  { year: '2023', status: 'Started', title: 'Keen For Business', done: true },
+  { year: '2023', status: 'Keen For Business', title: 'The Beginning', done: true },
   { year: '2024', status: 'Partnerd', title: 'US POS Company', done: true },
   { year: '2025', status: 'Incorporated', title: 'Keenfor (Pvt) Ltd', done: true },
   { year: '2026', status: 'Platform Development', title: 'Minchi Business', done: true },
   { year: '2026', status: 'Ecosystem Expansion', title: 'Minchi Apps', done: true },
   { year: '2028', status: 'Intelligence', title: 'Minchi AI', done: true },
   { year: '2026', status: 'Minchi Pro', title: 'Professional Network', done: false, next: true },
-  { year: '2027', status: 'Planned', title: 'One connected experience', done: false },
+  { year: '2027', status: 'Planned', title: '	Global Expansion', done: false },
   { year: '2028', status: 'Planned', title: 'Scaling beyond borders', done: false },
 ];
 
