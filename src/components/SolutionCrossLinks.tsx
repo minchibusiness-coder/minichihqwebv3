@@ -1,0 +1,84 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import Reveal from './Reveal';
+
+const items = [
+  {
+    to: '/business',
+    name: 'Minchi Business',
+    desc: 'A dedicated team managing your business information — records, reports and visibility.',
+    dark: false,
+  },
+  {
+    to: '/apps',
+    name: 'Minchi Apps',
+    desc: 'Complete business apps, including POS, for your own team to run daily operations.',
+    dark: true,
+  },
+  {
+    to: '/ai',
+    name: 'Minchi AI',
+    desc: 'Intelligent analysis and plain-language answers on top of your organised data.',
+    dark: false,
+  },
+  {
+    to: '/pro',
+    name: 'Minchi Pro',
+    desc: 'Independent professionals — accounting, audit, tax, legal, HR and advisory.',
+    dark: false,
+  },
+];
+
+export default function SolutionCrossLinks() {
+  return (
+    <section className="relative py-24 lg:py-32 bg-navy-50/40">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="max-w-2xl">
+          <Reveal>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Explore the ecosystem</span>
+          </Reveal>
+          <Reveal delay={1}>
+            <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+              Four connected parts. One ecosystem.
+            </h2>
+          </Reveal>
+        </div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item, i) => (
+            <Reveal key={item.to} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+              <Link
+                to={item.to}
+                className={`group flex h-full flex-col rounded-3xl p-7 transition-all duration-500 hover:-translate-y-1 ${
+                  item.dark
+                    ? 'bg-navy-800 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.4)]'
+                    : 'bg-white border border-navy-100 hover:border-navy-200 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]'
+                }`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    item.dark ? 'gradient-brand' : 'bg-navy-800'
+                  }`}
+                  aria-hidden
+                />
+                <h3 className={`mt-5 font-display text-xl font-semibold tracking-tightest ${item.dark ? 'text-white' : 'text-navy-800'}`}>
+                  {item.name}
+                </h3>
+                <p className={`mt-3 flex-1 text-sm leading-relaxed ${item.dark ? 'text-navy-200' : 'text-navy-500'}`}>
+                  {item.desc}
+                </p>
+                <span
+                  className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 group-hover:gap-3 ${
+                    item.dark ? 'text-white' : 'text-navy-800'
+                  }`}
+                >
+                  Learn more
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
