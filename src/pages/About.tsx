@@ -99,8 +99,8 @@ const roadmap = [
   { year: '2026', title: 'Minchi Business', status: 'Connected Business Management', done: false },
   { year: '2026', title: 'Minchi Apps', status: 'Everyday Business Operations', done: false },
   { year: '2026', title: 'Minchi AI', status: 'Intelligent Business Insights', done: true},
-  { year: '2027', title: '	Minchi Pro', status: '	Professional Services Network', done: true, next: true  },
-  { year: '2028', title: '	Beyond Borders', status: 'Global Expansion', done: true },
+  { year: '2027', title: 'Minchi Pro', status: 'Professional Services Network', done: true, next: true  },
+  { year: '2028', title: 'Beyond Borders', status: 'Global Expansion', done: true },
 ];
 
 export default function About() {
