@@ -432,7 +432,7 @@ export default function Home() {
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { phase: 'Days 1–15', title: 'Listen & Map', desc: 'We learn how your business really runs.', icon: Users },
-              { phase: 'Days 16–45', title: 'Set up & Absorb', desc: 'Systems in place while your team keeps working.', icon: ShieldCheck },
+              { phase: 'Days 16–45', title: 'Set Up & Absorb', desc: 'Systems in place while your team keeps working.', icon: ShieldCheck },
               { phase: 'Days 46–75', title: 'Run & Refine', desc: 'Operations flow through Minchi, reports begin.', icon: LineChart },
               { phase: 'Days 76–90', title: 'Own The Clarity', desc: 'Everything organised, in one place, yours.', icon: Sparkles },
             ].map((p, i) => (
