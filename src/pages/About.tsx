@@ -68,6 +68,51 @@ const managementTeam = [
   },
 ];
 
+const roadmap = [
+  {
+    year: '2023',
+    status: 'Foundation',
+    title: 'Minchi Business is born',
+    body: 'We started with the core service — a dedicated team gathering, processing and reporting business information, so owners could finally work from records they trust.',
+    done: true,
+  },
+  {
+    year: '2024',
+    status: 'Expansion',
+    title: 'Minchi Apps joins the platform',
+    body: 'We built the apps layer — POS, sales, stock, bills and staff — so teams could run daily operations at the source, with every action feeding organised records.',
+    done: true,
+  },
+  {
+    year: '2025',
+    status: 'Growth',
+    title: 'Minchi Pro opens the network',
+    body: 'We opened the ecosystem to independent professionals — accountants, auditors, tax consultants, lawyers and advisors — working directly on organised business information.',
+    done: true,
+  },
+  {
+    year: '2026',
+    status: 'Next up',
+    title: 'Minchi AI comes alive',
+    body: 'Intelligent analysis on top of organised data — plain-language answers, reports and insight for every decision, delivered through the same trusted platform.',
+    done: false,
+  },
+  {
+    year: '2027',
+    status: 'Planned',
+    title: 'One connected experience',
+    body: 'Business, Apps, Pro and AI working as a single seamless flow — deeper automation, richer reporting and a smoother experience across the whole ecosystem.',
+    done: false,
+  },
+  {
+    year: '2028',
+    status: 'Planned',
+    title: 'Scaling beyond borders',
+    body: 'Bringing the Minchi way of managing information to more industries and new markets — organised, verified and shared across professional networks.',
+    done: false,
+  },
+];
+
 const professionalGroups = [
   { name: 'Accountants', body: 'Work from organised financial records and clear operational information.' },
   { name: 'Auditors', body: 'Find audit-ready documentation and reliable trails without chasing records.' },
@@ -168,6 +213,66 @@ export default function About() {
                 </div>
               </div>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Roadmap */}
+      <section className="relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Roadmap</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                Built step by step. Planned for years ahead.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-5 text-lg text-navy-500">
+                Minchi has grown one careful step at a time — and the next steps are already mapped out.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="relative mt-16">
+            <div className="absolute top-0 bottom-0 left-4 w-px bg-navy-100 sm:left-1/2 sm:-translate-x-px" aria-hidden />
+            <div className="space-y-10">
+              {roadmap.map((m, i) => (
+                <Reveal key={m.year} delay={((i % 3) + 1) as 1 | 2 | 3}>
+                  <div
+                    className={`relative flex gap-6 sm:w-1/2 ${
+                      i % 2 === 0
+                        ? 'sm:pr-12 sm:text-right sm:flex-row-reverse'
+                        : 'sm:ml-auto sm:pl-12'
+                    } pl-12 sm:pl-0 ${i % 2 !== 0 ? 'sm:pl-12' : ''}`}
+                  >
+                    <span
+                      className={`absolute left-4 top-1.5 flex h-3 w-3 -translate-x-1/2 items-center justify-center sm:top-2 ${
+                        i % 2 === 0 ? 'sm:left-full' : 'sm:left-0'
+                      }`}
+                      aria-hidden
+                    >
+                      <span className={`h-3 w-3 rounded-full ${m.done ? 'gradient-brand' : 'border-2 border-navy-300 bg-white'}`} />
+                    </span>
+                    <div
+                      className={`w-full rounded-3xl p-7 lg:p-8 transition-all duration-500 hover:-translate-y-1 ${
+                        m.done
+                          ? 'bg-white border border-navy-100 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)]'
+                          : 'bg-navy-50/60 border border-dashed border-navy-200'
+                      }`}
+                    >
+                      <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${m.done ? 'bg-navy-50 text-navy-700' : 'bg-white text-navy-400 border border-navy-100'}`}>
+                        {m.year} · {m.status}
+                      </span>
+                      <h3 className="mt-4 font-display text-xl font-semibold text-navy-800">{m.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-navy-500">{m.body}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
