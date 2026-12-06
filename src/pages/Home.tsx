@@ -431,10 +431,10 @@ export default function Home() {
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { phase: 'Days 1–15', title: 'Listen & map', desc: 'We learn how your business really runs.', icon: Users },
-              { phase: 'Days 16–45', title: 'Set up & absorb', desc: 'Systems in place while your team keeps working.', icon: ShieldCheck },
-              { phase: 'Days 46–75', title: 'Run & refine', desc: 'Operations flow through Minchi, reports begin.', icon: LineChart },
-              { phase: 'Days 76–90', title: 'Own the clarity', desc: 'Everything organised, in one place, yours.', icon: Sparkles },
+              { phase: 'Days 1–15', title: 'Listen & Map', desc: 'We learn how your business really runs.', icon: Users },
+              { phase: 'Days 16–45', title: 'Set up & Absorb', desc: 'Systems in place while your team keeps working.', icon: ShieldCheck },
+              { phase: 'Days 46–75', title: 'Run & Refine', desc: 'Operations flow through Minchi, reports begin.', icon: LineChart },
+              { phase: 'Days 76–90', title: 'Own The Clarity', desc: 'Everything organised, in one place, yours.', icon: Sparkles },
             ].map((p, i) => (
               <Reveal key={p.phase} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
                 <div className="group relative flex h-full flex-col rounded-3xl bg-white border border-navy-100 p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]">
