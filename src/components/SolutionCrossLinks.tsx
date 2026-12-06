@@ -13,7 +13,6 @@ const items = [
     to: '/apps',
     name: 'Minchi Apps',
     desc: 'Complete business apps, including POS, for your own team to run daily operations.',
-    dark: true,
   },
   {
     to: '/ai',
@@ -54,9 +53,7 @@ export default function SolutionCrossLinks() {
                   className={`group relative flex h-full flex-col rounded-3xl p-7 transition-all duration-500 hover:-translate-y-1 ${
                     active
                       ? 'bg-navy-800 shadow-[0_24px_60px_-20px_rgba(21,22,42,0.4)] ring-2 ring-brand-orange ring-offset-2 ring-offset-navy-50/40'
-                      : item.dark
-                        ? 'bg-navy-800 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.4)]'
-                        : 'bg-white border border-navy-100 hover:border-navy-200 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]'
+                      : 'bg-white border border-navy-100 hover:border-navy-200 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]'
                   }`}
                 >
                   {active && (
@@ -66,20 +63,18 @@ export default function SolutionCrossLinks() {
                     </span>
                   )}
                   <span
-                    className={`h-2 w-2 rounded-full ${
-                      active || item.dark ? 'gradient-brand' : 'bg-navy-800'
-                    }`}
+                    className={`h-2 w-2 rounded-full ${active ? 'gradient-brand' : 'bg-navy-800'}`}
                     aria-hidden
                   />
-                  <h3 className={`mt-5 font-display text-xl font-semibold tracking-tightest ${active || item.dark ? 'text-white' : 'text-navy-800'}`}>
+                  <h3 className={`mt-5 font-display text-xl font-semibold tracking-tightest ${active ? 'text-white' : 'text-navy-800'}`}>
                     {item.name}
                   </h3>
-                  <p className={`mt-3 flex-1 text-sm leading-relaxed ${active || item.dark ? 'text-navy-200' : 'text-navy-500'}`}>
+                  <p className={`mt-3 flex-1 text-sm leading-relaxed ${active ? 'text-navy-200' : 'text-navy-500'}`}>
                     {item.desc}
                   </p>
                   <span
                     className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 group-hover:gap-3 ${
-                      active || item.dark ? 'text-white' : 'text-navy-800'
+                      active ? 'text-white' : 'text-navy-800'
                     }`}
                   >
                     Learn more
