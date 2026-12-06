@@ -92,7 +92,7 @@ const managementTeam = [
 ];
 
 const roadmap = [
-  { year: '2023', status: 'Keen For Business', title: 'The Beginning', done: false },
+  { year: '2023', title: 'Keen For Business', status: 'The Beginning', done: false },
   { year: '2024', status: 'US POS Company', title: 'Strategic Partnership', done: false },
   { year: '2025', status: 'Keenfor (Pvt) Ltd', title: 'Incorporation', done: false },
   { year: '2026', status: 'Minchi HQ', title: 'Digital Headquarters', done: false },
