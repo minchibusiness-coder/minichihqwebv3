@@ -92,15 +92,15 @@ const managementTeam = [
 ];
 
 const roadmap = [
-  { year: '2023', status: 'Keen For Business', title: 'The Beginning', done: true },
-  { year: '2024', status: 'US POS Company', title: 'Strategic Partnership', done: true },
-  { year: '2025', status: 'Keenfor (Pvt) Ltd', title: 'Incorporation', done: true },
-  { year: '2026', status: 'Minchi HQ', title: 'Digital Headquarters', done: true },
-  { year: '2026', status: 'Minchi Business', title: 'Connected Business Management', done: true },
-  { year: '2026', status: 'Minchi Apps', title: 'Everyday Business Operations', done: true },
-  { year: '2026', status: 'Minchi AI', title: 'Intelligent Business Insights', done: false},
-  { year: '2027', status: '	Minchi Pro', title: '	Professional Services Network', done: false, next: true  },
-  { year: '2028', status: '	Beyond Borders', title: 'Global Expansion', done: false },
+  { year: '2023', status: 'Keen For Business', title: 'The Beginning', done: false },
+  { year: '2024', status: 'US POS Company', title: 'Strategic Partnership', done: false },
+  { year: '2025', status: 'Keenfor (Pvt) Ltd', title: 'Incorporation', done: false },
+  { year: '2026', status: 'Minchi HQ', title: 'Digital Headquarters', done: false },
+  { year: '2026', status: 'Minchi Business', title: 'Connected Business Management', done: false },
+  { year: '2026', status: 'Minchi Apps', title: 'Everyday Business Operations', done: false },
+  { year: '2026', status: 'Minchi AI', title: 'Intelligent Business Insights', done: true},
+  { year: '2027', status: '	Minchi Pro', title: '	Professional Services Network', done: true, next: true  },
+  { year: '2028', status: '	Beyond Borders', title: 'Global Expansion', done: true },
 ];
 
 export default function About() {
