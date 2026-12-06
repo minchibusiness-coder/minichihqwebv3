@@ -95,7 +95,7 @@ const roadmap = [
   { year: '2023', status: 'Keen For Business', title: 'The Beginning', done: true },
   { year: '2024', status: 'US POS Company', title: 'Strategic Partnership', done: true },
   { year: '2025', status: 'Keenfor (Pvt) Ltd', title: 'Incorporation', done: true },
-  { year: '2026', status: 'Digital Headquarters', title: 'MinchiHQ', done: true },
+  { year: '2026', status: 'Minchi HQ', title: 'Digital Headquarters', done: true },
   { year: '2026', status: 'Ecosystem Expansion', title: 'Minchi Apps', done: true },
   { year: '2028', status: 'Intelligence', title: 'Minchi AI', done: true },
   { year: '2026', status: 'Minchi Pro', title: 'Professional Network', done: false, next: true },
