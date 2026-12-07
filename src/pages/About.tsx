@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, ArrowUp, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Briefcase, TrendingUp } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Briefcase, TrendingUp, Plus } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
+import LeaderModal, { type Leader } from '../components/LeaderModal';
 import { AboutIllustration } from '../components/Illustrations';
 
 const values = [
@@ -91,6 +93,54 @@ const managementTeam = [
   },
 ];
 
+const CEO_PROFILE: Leader = {
+  name: 'Founder & CEO',
+  role: 'Chief Executive Officer',
+  icon: 'crown',
+  fullBio:
+    'Sets the vision and overall direction of Minchi — bringing technology and professional services together to refresh how businesses manage information. From the first service in 2023 through every product since, the CEO has led Minchi step by step: building the operations team, shaping the ecosystem, and keeping every product aligned around one goal — a better way to manage business.',
+  socials: {
+    linkedin: 'https://linkedin.com/company/minchihq',
+    email: 'minchihq@gmail.com',
+  },
+};
+
+const CHIEF_PROFILES: Record<string, Leader> = {
+  COO: {
+    name: 'COO',
+    role: 'Chief Operating Officer',
+    icon: 'compass',
+    fullBio:
+      'Leads day-to-day operations and the information processing team, ensuring every business receives consistent, high-quality service. The COO heads the Operate Team — the information professionals who gather records, verify data and prepare the reports Minchi is known for.',
+    socials: {
+      linkedin: 'https://linkedin.com/company/minchihq',
+      email: 'minchihq@gmail.com',
+    },
+  },
+  CIO: {
+    name: 'CIO',
+    role: 'Chief Information Officer',
+    icon: 'cpu',
+    fullBio:
+      'Oversees the technology platform and AI capabilities — the systems that collect, process and organise business information at scale. The CIO heads the Create Team, the engineers and product builders behind the Minchi platform.',
+    socials: {
+      linkedin: 'https://linkedin.com/company/minchihq',
+      email: 'minchihq@gmail.com',
+    },
+  },
+  CRO: {
+    name: 'CRO',
+    role: 'Chief Revenue Officer',
+    icon: 'trending',
+    fullBio:
+      'Leads growth, partnerships and revenue as Minchi scales into its next chapter. The CRO heads the Accelerate Team — the growth professionals who connect Minchi with businesses, build meaningful partnerships and turn market opportunities into customers. This is an open position: we are hiring.',
+    socials: {
+      linkedin: 'https://linkedin.com/company/minchihq',
+      email: 'careers@minchihq.com',
+    },
+  },
+};
+
 const roadmap = [
   { year: '2023', title: 'Keen For Business', status: 'The Beginning', done: false },
   { year: '2024', title: 'US POS Company', status: 'Strategic Partnership', done: false },
@@ -104,6 +154,7 @@ const roadmap = [
 ];
 
 export default function About() {
+  const [activeLeader, setActiveLeader] = useState<Leader | null>(null);
   return (
     <>
       <Seo
@@ -299,7 +350,12 @@ export default function About() {
           {/* CEO featured on top */}
           <div className="mt-14">
             <Reveal>
-              <div className="relative overflow-hidden rounded-3xl bg-navy-800 p-8 lg:p-10">
+              <button
+                type="button"
+                onClick={() => setActiveLeader(CEO_PROFILE)}
+                className="group relative block w-full cursor-pointer overflow-hidden rounded-3xl bg-navy-800 p-8 text-left transition-all duration-500 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.4)] lg:p-10"
+                aria-haspopup="dialog"
+              >
                 <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
                 <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center">
                   <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10">
@@ -316,15 +372,12 @@ export default function About() {
                       Sets the vision and overall direction of Minchi — bringing technology and professional services together to refresh how businesses manage information.
                     </p>
                   </div>
-                  <a
-                    href="#leader-coo"
-                    className="group/lnk inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:gap-3 hover:bg-white/10"
-                  >
-                    Meet the chiefs
-                    <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover/lnk:translate-y-0.5" />
-                  </a>
+                  <span className="group/lnk inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 group-hover:gap-3 group-hover:bg-white/10">
+                    View profile
+                    <Plus className="h-3.5 w-3.5 transition-transform duration-300 group-hover/lnk:rotate-90" />
+                  </span>
                 </div>
-              </div>
+              </button>
             </Reveal>
           </div>
 
@@ -332,9 +385,12 @@ export default function About() {
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {managementTeam.filter((m) => !m.isCEO).map((m) => (
               <Reveal key={m.name}>
-                <div
-                  id={m.id}
-                  className="group relative h-full scroll-mt-32 rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1"
+                <button
+                  type="button"
+                  id={m.leaderId}
+                  onClick={() => setActiveLeader(CHIEF_PROFILES[m.name])}
+                  className="group relative block h-full w-full cursor-pointer scroll-mt-32 rounded-3xl bg-white border border-navy-100 p-8 text-left transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1"
+                  aria-haspopup="dialog"
                 >
                   <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
                     {m.icon === 'compass' && <Compass className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
@@ -349,14 +405,11 @@ export default function About() {
                   <h3 className="font-display text-lg font-semibold text-navy-800">{m.name}</h3>
                   <p className="mt-1 text-sm font-semibold gradient-brand-text">{m.role}</p>
                   <p className="mt-3 text-sm leading-relaxed text-navy-500">{m.bio}</p>
-                  <a
-                    href={`#${m.leads}`}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3"
-                  >
-                    Leads the {m.leads === 'team-operate' ? 'Operate Team' : m.leads === 'team-create' ? 'Create Team' : 'Accelerate Team'}
-                    <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                  </a>
-                </div>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 group-hover:gap-3">
+                    View full profile
+                    <Plus className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
+                  </span>
+                </button>
               </Reveal>
             ))}
           </div>
@@ -404,6 +457,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      {activeLeader && <LeaderModal leader={activeLeader} onClose={() => setActiveLeader(null)} />}
 
       {/* Closing */}
       <section className="relative py-24 lg:py-32 bg-navy-800 overflow-hidden">
