@@ -19,7 +19,7 @@ export default function Logo({ className = '', showWordmark = true, variant = 'n
       />
       {showWordmark && (
         <span className={`font-display text-xl font-bold tracking-tightest ${text}`}>
-          Minchi
+          Minchi HQ
         </span>
       )}
     </span>
