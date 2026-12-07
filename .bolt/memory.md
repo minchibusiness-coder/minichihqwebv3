@@ -12,6 +12,7 @@
 - Forward-looking, growth-oriented voice emphasizing step-by-step evolution, planned future, and "no disruption" onboarding.
 - Friendly UX affordances like a "You are here" badge to orient users within the ecosystem.
 - Team roles shown with "Open position" badges for hiring transparency.
+- 404 page continues the journey metaphor: "404 — This page isn't part of the journey" with buttons to homepage and contact.
 
 ## Visual design & UX direction
 
@@ -24,16 +25,19 @@
 - Contact page reverted to minimal: main form + WhatsApp side panel only. Do not re-add quick contact cards, details strip, or "Follow Minchi" social block.
 - Homepage has a four-phase "90 days" section (after "Why businesses choose Minchi"): Listen & map (1–15), Set up & absorb (16–45), Run & refine (46–75), Own the clarity (76–90), each with three concrete points; closes with "Start your 90 days" CTA. Phase details are assistant placeholders.
 - Content data lives in inline arrays near other page content arrays.
+- A dedicated not-found (404) page exists; unknown routes show it instead of silently rendering the homepage.
 
 ## Decisions, constraints & rationale
 
 - SolutionCrossLinks is the single source of truth for cross-page navigation; active state derived from current page/route.
 - Roadmap moved to a card grid for stronger visual appeal after client rejected the compact-row timeline.
-- Leadership hierarchy expressed spatially (CEO top, chiefs second layer) and reinforced with bidirectional anchor links to team groups, so org structure and team ownership are discoverable.
+- Leadership hierarchy expressed spatially (CEO top, chiefs second layer) and reinforced with bidirectional anchor links to team groups.
 - Contact was deliberately rolled back at client request — keep it lean.
+- Share preview images (Facebook/WhatsApp/X) fixed: Minchi logo now used, duplicate OG setting removed — social sharing must show the logo, not a broken image.
+- Unknown routes render the 404 page rather than the homepage.
 
 ## Open questions & assumptions
 
-- Roadmap years/milestones and the 90-day phase copy/details are assistant-authored placeholders; need client confirmation.
+- Roadmap years/milestones and the 90-day phase copy/details are assistant-authored placeholders; client has been asked to send confirmed versions.
 - Redesigned roadmap card grid and leadership link behavior not yet visually verified by the client.
 - Active-page detection mechanism for SolutionCrossLinks (route vs. prop) not explicitly confirmed.
