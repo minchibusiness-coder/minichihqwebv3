@@ -18,8 +18,8 @@ const columns = [
     links: [
       { label: 'Who We Serve', to: '/serve' },
       { label: 'How It Works', to: '/how-it-works' },
-      { label: 'About', to: '/about' },
-      { label: 'Contact', to: '/contact' },
+      { label: 'About Us', to: '/about' },
+      { label: 'Contact Us', to: '/contact' },
     ],
   },
   {
