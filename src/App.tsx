@@ -11,6 +11,7 @@ import Pro from './pages/Pro';
 import AI from './pages/AI';
 import How from './pages/How';
 import Contact from './pages/Contact';
+import Work from './pages/Work';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/how-it-works" element={<How />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/work" element={<Work />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="*" element={<NotFound />} />
