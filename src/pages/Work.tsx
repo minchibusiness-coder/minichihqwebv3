@@ -61,7 +61,7 @@ const vacancies: Vacancy[] = [
     ],
   },
   {
-    title: 'Software Engineer',
+    title: 'Software Developer',
     team: 'Create Team',
     type: 'Full-time',
     location: 'Remote (Sri Lanka)',
