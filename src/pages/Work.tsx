@@ -41,26 +41,6 @@ const vacancies: Vacancy[] = [
     ],
   },
   {
-    title: 'Chief Revenue Officer (CRO)',
-    team: 'Accelerate Team',
-    type: 'Full-time',
-    location: 'Colombo, Sri Lanka',
-    summary: 'Lead growth, partnerships and revenue as Minchi scales into its next chapter — building the network that connects Minchi with businesses.',
-    about: 'As CRO you own the growth engine of Minchi. You will head the Accelerate Team, set the go-to-market strategy, and build the partnerships that bring the ecosystem to more businesses — while working directly with the CEO on how Minchi scales.',
-    responsibilities: [
-      'Own the revenue strategy and growth targets for the whole ecosystem',
-      'Lead and grow the Accelerate Team — partnerships, sales and marketing',
-      'Build lasting relationships with business owners, investors and partners',
-      'Shape pricing, positioning and the story of the Minchi products',
-    ],
-    lookingFor: [
-      'Several years in revenue, growth or partnership leadership roles',
-      'A builder\u2019s mindset — comfortable shaping strategy, not just executing it',
-      'Strong relationships in the Sri Lankan business community (a plus)',
-      'Clear communicator who can lead a small team with big ambitions',
-    ],
-  },
-  {
     title: 'Information Officer',
     team: 'Operate Team',
     type: 'Full-time',
@@ -98,6 +78,26 @@ const vacancies: Vacancy[] = [
       'Experience with web technologies and APIs (stack flexibility respected)',
       'Comfort with ownership — you build it, you run it',
       'Self-driven, clear in writing, happy in a small remote team',
+    ],
+  },
+  {
+    title: 'Growth Associate',
+    team: 'Accelerate Team',
+    type: 'Full-time',
+    location: 'Colombo, Sri Lanka',
+    summary: 'Connect Minchi with businesses, build meaningful partnerships and turn market opportunities into customers.',
+    about: 'Growth Associates are on the front line of Minchi\u2019s expansion. You meet business owners, understand their pain with unorganised information, and show them what the ecosystem can do — then walk with them into their first 90 days.',
+    responsibilities: [
+      'Reach out to and meet prospective businesses across segments we serve',
+      'Run demos and walk owners through the Minchi ecosystem',
+      'Support new clients through onboarding alongside the Operate Team',
+      'Feed market insight back into positioning and product direction',
+    ],
+    lookingFor: [
+      'Confident communicator who enjoys meeting people',
+      'Interest in business operations — hospitality experience a plus',
+      'Self-starter who can build a pipeline from day one',
+      'Fluent English; Sinhala and/or Tamil a plus',
     ],
   },
   {
