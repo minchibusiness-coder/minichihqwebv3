@@ -69,7 +69,7 @@ const managementTeam = [
   },
   {
     name: 'COO',
-    role: ' Operating Officer',
+    role: 'Chief Operating Officer',
     icon: 'compass',
     leaderId: 'leader-coo',
     leads: 'team-operate',
