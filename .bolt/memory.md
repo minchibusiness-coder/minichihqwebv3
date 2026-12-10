@@ -24,8 +24,10 @@
 - Leadership profile modals: clickable cards open a reusable popup modal with role, longer biography, and social link buttons (LinkedIn + email). Close via X, backdrop, or Escape; background scroll locked. CRO modal references Accelerate Team and hiring status.
 - Contact page reverted to minimal: main form + WhatsApp side panel only. Do not re-add quick contact cards, details strip, or "Follow Minchi" social block.
 - **Work With Us page**: navbar entry between About and Contact (desktop + mobile). Sections: job vacancy cards (team, job type, location, summary, "Apply now" anchor to form that pre-selects the role), application form, "What it's like to work here" culture cards (4), hiring-promise side panel, three-team recap. Job data edited inline in the page file.
+- **Vacancy detail popups**: each vacancy card has a "View details" modal (same pattern as leadership modals: X, backdrop, Escape close, background scroll lock) showing dark header banner with team/type/location, full role description, "What you'll do" responsibilities list, "What we're looking for" requirements list, and an "Apply for this role" button that closes the modal, jumps to the form, and pre-selects the role. Card "Apply now" links unchanged.
 - Application form mirrors Contact form: name, email, phone, LinkedIn link, role dropdown (includes "General application"), required CV attach (PDF/Word), optional "Why Minchi?" note; emailed including CV attachment, same bot protection, success screen on submit.
 - Content data lives in inline arrays near other page content arrays.
+- Watch for unescaped apostrophes in JSX strings — they have broken the build before.
 - Unknown routes show a dedicated 404 page instead of silently rendering the homepage.
 
 ## Decisions, constraints & rationale
@@ -33,6 +35,7 @@
 - SolutionCrossLinks is the single source of truth for cross-page navigation; active state derived from current page/route.
 - Roadmap moved to a card grid for stronger visual appeal after client rejected the compact-row timeline.
 - Leadership hierarchy expressed spatially (CEO top, chiefs second layer) and reinforced with bidirectional anchor links to team groups; modals add depth without cluttering cards.
+- Vacancy popups reuse the established leadership modal pattern for behavioral consistency and apply handoff from inside the popup.
 - Contact was deliberately rolled back at client request — keep it lean.
 - Work page built by replicating Contact form patterns (email delivery, spam protection, styling) per "follow the existing site" instruction.
 - Share preview images (Facebook/WhatsApp/X) fixed: Minchi logo used, duplicate OG setting removed — social sharing must show the logo, not a broken image.
@@ -42,8 +45,9 @@
 
 ## Open questions & assumptions
 
+- Vacancy popup content (role descriptions, responsibilities, requirements) is assistant-drafted placeholder — client must review/correct to reflect actual roles.
 - Work page job listings are sample content (CRO, Information Officer, Software Engineer, Growth Associate) — client must replace with real vacancies; "General application" dropdown option kept as fallback.
-- Client has not yet reviewed the Work page.
+- Client has not yet reviewed the Work page (including new vacancy popups).
 - Redesigned roadmap card grid and leadership link behavior not yet visually verified by the client.
 - Active-page detection mechanism for SolutionCrossLinks (route vs. prop) not explicitly confirmed.
 - Real LinkedIn URLs and email addresses for each leadership member still needed to replace modal placeholders.

@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Check, Loader2, MapPin, Clock, HeartHandshake, TrendingUp } from 'lucide-react';
+import { ArrowRight, Check, Loader2, MapPin, Clock, HeartHandshake, TrendingUp, X, Plus } from 'lucide-react';
+import { useEffect } from 'react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
@@ -7,13 +8,37 @@ import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-const vacancies = [
+interface Vacancy {
+  title: string;
+  team: string;
+  type: string;
+  location: string;
+  summary: string;
+  about: string;
+  responsibilities: string[];
+  lookingFor: string[];
+}
+
+const vacancies: Vacancy[] = [
   {
     title: 'Chief Revenue Officer (CRO)',
     team: 'Accelerate Team',
     type: 'Full-time',
     location: 'Colombo, Sri Lanka',
     summary: 'Lead growth, partnerships and revenue as Minchi scales into its next chapter — building the network that connects Minchi with businesses.',
+    about: 'As CRO you own the growth engine of Minchi. You will head the Accelerate Team, set the go-to-market strategy, and build the partnerships that bring the ecosystem to more businesses — while working directly with the CEO on how Minchi scales.',
+    responsibilities: [
+      'Own the revenue strategy and growth targets for the whole ecosystem',
+      'Lead and grow the Accelerate Team — partnerships, sales and marketing',
+      'Build lasting relationships with business owners, investors and partners',
+      'Shape pricing, positioning and the story of the Minchi products',
+    ],
+    lookingFor: [
+      'Several years in revenue, growth or partnership leadership roles',
+      'A builder\u2019s mindset — comfortable shaping strategy, not just executing it',
+      'Strong relationships in the Sri Lankan business community (a plus)',
+      'Clear communicator who can lead a small team with big ambitions',
+    ],
   },
   {
     title: 'Information Officer',
@@ -21,6 +46,19 @@ const vacancies = [
     type: 'Full-time',
     location: 'Colombo, Sri Lanka',
     summary: 'Work directly with businesses — gathering records, verifying data and preparing the organised reports Minchi is known for.',
+    about: 'Information Officers are the heart of the Operate Team and the reason Minchi clients trust their records. You work directly with businesses — on-site and remote — turning scattered documents into organised, verified information their professionals can rely on.',
+    responsibilities: [
+      'Gather, organise and verify business records — sales, bills, staff and documents',
+      'Prepare the regular reports Minchi delivers to owners and their professionals',
+      'Work hands-on with client teams to keep information flowing and accurate',
+      'Spot gaps and inconsistencies before they become problems',
+    ],
+    lookingFor: [
+      'Sharp eye for detail and pride in accurate, tidy work',
+      'Comfortable working directly with client staff and management',
+      'Good with tools and systems — training on the Minchi platform provided',
+      'Fluent English; Sinhala and/or Tamil a plus',
+    ],
   },
   {
     title: 'Software Engineer',
@@ -28,6 +66,19 @@ const vacancies = [
     type: 'Full-time',
     location: 'Remote (Sri Lanka)',
     summary: 'Design and maintain the Minchi platform — the systems that collect, process and organise business information at scale.',
+    about: 'Engineers in the Create Team build and run the Minchi platform — the apps, pipelines and systems that collect, process and organise business information for every client. You will ship real features that the Operate Team and clients use daily.',
+    responsibilities: [
+      'Build and maintain features across the Minchi Apps and platform',
+      'Design reliable data flows — from point-of-sale to organised reports',
+      'Work closely with the Operate Team to automate manual work',
+      'Keep the platform secure, fast and dependable',
+    ],
+    lookingFor: [
+      'Solid software engineering fundamentals and a portfolio of real work',
+      'Experience with web technologies and APIs (stack flexibility respected)',
+      'Comfort with ownership — you build it, you run it',
+      'Self-driven, clear in writing, happy in a small remote team',
+    ],
   },
   {
     title: 'Growth Associate',
@@ -35,6 +86,19 @@ const vacancies = [
     type: 'Full-time',
     location: 'Colombo, Sri Lanka',
     summary: 'Connect Minchi with businesses, build meaningful partnerships and turn market opportunities into customers.',
+    about: 'Growth Associates are on the front line of Minchi\u2019s expansion. You meet business owners, understand their pain with unorganised information, and show them what the ecosystem can do — then walk with them into their first 90 days.',
+    responsibilities: [
+      'Reach out to and meet prospective businesses across segments we serve',
+      'Run demos and walk owners through the Minchi ecosystem',
+      'Support new clients through onboarding alongside the Operate Team',
+      'Feed market insight back into positioning and product direction',
+    ],
+    lookingFor: [
+      'Confident communicator who enjoys meeting people',
+      'Interest in business operations — hospitality experience a plus',
+      'Self-starter who can build a pipeline from day one',
+      'Fluent English; Sinhala and/or Tamil a plus',
+    ],
   },
 ];
 
@@ -52,7 +116,21 @@ export default function Work() {
   const [position, setPosition] = useState<string>(vacancies[0].title);
   const [fileName, setFileName] = useState<string>('');
   const [openedAt] = useState(() => Date.now());
+  const [activeVacancy, setActiveVacancy] = useState<Vacancy | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!activeVacancy) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveVacancy(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [activeVacancy]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -155,14 +233,25 @@ export default function Work() {
                   </div>
                   <h3 className="mt-5 font-display text-xl font-semibold text-navy-800">{v.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-navy-500">{v.summary}</p>
-                  <a
-                    href={`#apply?role=${encodeURIComponent(v.title)}`}
-                    onClick={() => setPosition(v.title)}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3"
-                  >
-                    Apply now
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
+                  <div className="mt-6 flex flex-wrap items-center gap-5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveVacancy(v)}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3"
+                      aria-haspopup="dialog"
+                    >
+                      View details
+                      <Plus className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
+                    </button>
+                    <a
+                      href="#apply"
+                      onClick={() => setPosition(v.title)}
+                      className="inline-flex items-center gap-2 text-sm font-semibold gradient-brand-text transition-all duration-300 hover:gap-3"
+                    >
+                      Apply now
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -368,6 +457,93 @@ export default function Work() {
           </div>
         </div>
       </section>
+
+      {activeVacancy && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeVacancy.title} — job description`}
+          onClick={() => setActiveVacancy(null)}
+        >
+          <div className="absolute inset-0 bg-navy-900/60 backdrop-blur-sm" aria-hidden />
+          <div
+            className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-[0_40px_100px_-20px_rgba(21,22,42,0.5)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative overflow-hidden bg-navy-800 p-8">
+              <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
+              <button
+                onClick={() => setActiveVacancy(null)}
+                aria-label="Close job description"
+                className="absolute top-5 right-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-white/20"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <div className="relative">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
+                    {activeVacancy.team}
+                  </span>
+                  <span className="rounded-full border border-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
+                    {activeVacancy.type}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-300">
+                    <MapPin className="h-3 w-3" />
+                    {activeVacancy.location}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-2xl font-semibold text-white">{activeVacancy.title}</h3>
+              </div>
+            </div>
+
+            <div className="p-8">
+              <p className="text-sm leading-relaxed text-navy-600">{activeVacancy.about}</p>
+
+              <h4 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">What you'll do</h4>
+              <ul className="mt-4 space-y-2.5">
+                {activeVacancy.responsibilities.map((r) => (
+                  <li key={r} className="flex items-start gap-2.5 text-sm leading-relaxed text-navy-600">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full gradient-brand" aria-hidden />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+
+              <h4 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">What we're looking for</h4>
+              <ul className="mt-4 space-y-2.5">
+                {activeVacancy.lookingFor.map((r) => (
+                  <li key={r} className="flex items-start gap-2.5 text-sm leading-relaxed text-navy-600">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-200" aria-hidden />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href="#apply"
+                  onClick={() => {
+                    setPosition(activeVacancy.title);
+                    setActiveVacancy(null);
+                  }}
+                  className="group inline-flex items-center justify-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3"
+                >
+                  Apply for this role
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setActiveVacancy(null)}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-navy-100 px-7 py-4 text-sm font-semibold text-navy-800 transition-all duration-300 hover:bg-navy-50"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
