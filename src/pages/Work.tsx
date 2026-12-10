@@ -41,6 +41,26 @@ const vacancies: Vacancy[] = [
     ],
   },
   {
+    title: 'Chief Revenue Officer (CRO)',
+    team: 'Accelerate Team',
+    type: 'Full-time',
+    location: 'Colombo, Sri Lanka',
+    summary: 'Lead growth, partnerships and revenue as Minchi scales into its next chapter — building the network that connects Minchi with businesses.',
+    about: 'As CRO you own the growth engine of Minchi. You will head the Accelerate Team, set the go-to-market strategy, and build the partnerships that bring the ecosystem to more businesses — while working directly with the CEO on how Minchi scales.',
+    responsibilities: [
+      'Own the revenue strategy and growth targets for the whole ecosystem',
+      'Lead and grow the Accelerate Team — partnerships, sales and marketing',
+      'Build lasting relationships with business owners, investors and partners',
+      'Shape pricing, positioning and the story of the Minchi products',
+    ],
+    lookingFor: [
+      'Several years in revenue, growth or partnership leadership roles',
+      'A builder\u2019s mindset — comfortable shaping strategy, not just executing it',
+      'Strong relationships in the Sri Lankan business community (a plus)',
+      'Clear communicator who can lead a small team with big ambitions',
+    ],
+  },
+  {
     title: 'Information Officer',
     team: 'Operate Team',
     type: 'Full-time',
