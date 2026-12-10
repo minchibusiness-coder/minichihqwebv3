@@ -68,7 +68,7 @@ const managementTeam = [
     bio: 'Sets the vision and overall direction of Minchi — bringing technology and professional services together to refresh how businesses manage information.',
   },
   {
-    name: 'Dasith',
+    name: 'COO',
     role: 'Chief Operating Officer',
     icon: 'compass',
     leaderId: 'leader-coo',
