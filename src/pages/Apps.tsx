@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import { DeviceMockup } from '../components/Illustrations';
+import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 import type { ReactNode } from 'react';
 
 const modules = [
@@ -153,8 +154,21 @@ export default function Apps() {
   return (
     <>
       <Seo
-        title="Minchi Apps — Business applications for daily operations"
-        description="Complete business apps including POS — sales, stock, bills, staff and assets, all connected in one system."
+        title="Minchi Apps | Business Applications & Core Finance"
+        description="Minchi Apps gives your team complete business applications for daily operations — POS, sales, stock, bills, staff, stays, events and assets — connected to one core Finance module."
+        path="/apps"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'Minchi Apps | Business Applications & Core Finance',
+            '/apps',
+            'Complete business applications for daily operations — POS, sales, stock, bills, staff and more, connected to one core Finance module.'
+          ),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Minchi Apps', path: '/apps' },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Minchi Apps"

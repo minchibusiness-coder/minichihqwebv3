@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
+import { baseSchemas, webPageSchema } from '../lib/seo';
 
 const LAST_UPDATED = '7 November 2026';
 
@@ -252,6 +253,19 @@ const sections: Section[] = [
 export default function Terms() {
   return (
     <>
+      <Seo
+        title="Terms of Service | Minchi"
+        description="The terms that apply when a business or its team uses Minchi Business, Minchi Foods and Minchi Staff, provided by Keenfor (Pvt) Ltd."
+        path="/terms"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'Terms of Service | Minchi',
+            '/terms',
+            'The agreement that applies when a business or its team uses Minchi Business, Minchi Foods and Minchi Staff.'
+          ),
+        ]}
+      />
       <PageHero eyebrow="Legal" title={<>Terms of Service.</>} subtitle="The agreement that applies when a business or its team uses Minchi Business, Minchi Foods and Minchi Staff." />
       <section className="relative pb-24 lg:pb-32">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 lg:px-10">

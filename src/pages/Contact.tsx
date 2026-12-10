@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import { whatsappLink, WHATSAPP_DISPLAY } from '../components/SocialLinks';
+import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -22,12 +23,24 @@ const CONTACT_EMAIL = 'minchihq@gmail.com';
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   const [interest, setInterest] = useState<string>('Business Management');
+  const [openedAt] = useState(() => Date.now());
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('submitting');
     const form = e.currentTarget;
     const data = new FormData(form);
+
+    // Bot protection: hidden honeypot field plus a minimum fill-out time.
+    const honeypot = data.get('company_website');
+    if ((typeof honeypot === 'string' && honeypot.length > 0) || Date.now() - openedAt < 2000) {
+      // Silently accept so bots do not learn the form is protected.
+      setStatus('success');
+      form.reset();
+      setInterest('Business Management');
+      return;
+    }
+
     const payload = {
       name: data.get('name'),
       business: data.get('business'),
@@ -57,8 +70,21 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title="Contact — Minchi"
-        description="Talk to the Minchi team about business management, apps, AI, professional services, investment and multi-location operations."
+        title="Contact Minchi | Let's Talk"
+        description="Talk to the Minchi team about business management, apps, AI, professional services, investment and new business setup, or multi-location operations."
+        path="/contact"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            "Contact Minchi | Let's Talk",
+            '/contact',
+            'Talk to the Minchi team about business management, apps, AI, professional services and investment.'
+          ),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Contact"
@@ -92,12 +118,18 @@ export default function Contact() {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <Field label="Name" name="name" required placeholder="Jane Doe" />
-                      <Field label="Business name" name="business" placeholder="Acme Ltd." />
+                      <Field id="contact-name" label="Name" name="name" required placeholder="Jane Doe" />
+                      <Field id="contact-business" label="Business name" name="business" placeholder="Acme Ltd." />
                     </div>
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <Field label="Email" name="email" type="email" required placeholder="jane@acme.com" />
-                      <Field label="WhatsApp" name="phone" type="tel" placeholder="+356 9999 0000" />
+                      <Field id="contact-email" label="Email" name="email" type="email" required placeholder="jane@acme.com" />
+                      <Field id="contact-phone" label="WhatsApp" name="phone" type="tel" placeholder="+356 9999 0000" />
+                    </div>
+
+                    {/* Honeypot — hidden from people, filled by bots */}
+                    <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                      <label htmlFor="company_website">Company website</label>
+                      <input type="text" id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
                     </div>
 
                     <div>
@@ -124,10 +156,11 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy-400 mb-2">
+                      <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy-400 mb-2">
                         Message
                       </label>
                       <textarea
+                        id="contact-message"
                         name="message"
                         rows={4}
                         required
@@ -228,12 +261,14 @@ export default function Contact() {
 }
 
 function Field({
+  id,
   label,
   name,
   type = 'text',
   required,
   placeholder,
 }: {
+  id: string;
   label: string;
   name: string;
   type?: string;
@@ -242,10 +277,11 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy-400 mb-2">
+      <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy-400 mb-2">
         {label}{required && <span className="gradient-brand-text"> *</span>}
       </label>
       <input
+        id={id}
         type={type}
         name={name}
         required={required}

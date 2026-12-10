@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import { HeroBusinessScene, PartnershipScene } from '../components/SceneIllustrations';
+import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const pillars = [
   {
@@ -106,8 +107,18 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Minchi — Your business deserves a better way to operate."
-        description="A connected business ecosystem bringing together management, people, technology and professional expertise — for hotels, resorts, restaurants, business groups and investors in Sri Lanka."
+        title="Minchi | Business Management & Technology Ecosystem"
+        description="A connected business management and technology ecosystem bringing together management, people, apps, AI and professional expertise — for hotels, resorts, restaurants, business groups and investors in Sri Lanka."
+        path="/"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'Minchi | Business Management & Technology Ecosystem',
+            '/',
+            'A connected business management and technology ecosystem bringing together management, people, apps, AI and professional expertise for ambitious businesses in Sri Lanka.'
+          ),
+          breadcrumbSchema([{ name: 'Home', path: '/' }]),
+        ]}
       />
 
       {/* ===== Hero ===== */}

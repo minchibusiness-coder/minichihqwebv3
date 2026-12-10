@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import { ProWorkflowIllustration } from '../components/Illustrations';
+import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const engage = [
   {
@@ -46,8 +47,21 @@ export default function Pro() {
   return (
     <>
       <Seo
-        title="Minchi Pro — Independent professionals, connected to your business"
-        description="Connect with independent accountants, auditors, tax, legal, HR and advisory specialists working from organised records."
+        title="Minchi Pro | Professional Services & Collaboration"
+        description="Minchi Pro connects independent accountants, auditors, tax, legal, HR and advisory professionals with businesses — organised records, agreed access, better work."
+        path="/pro"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'Minchi Pro | Professional Services & Collaboration',
+            '/pro',
+            'Connect with independent accountants, auditors, tax, legal, HR and advisory specialists working from organised records.'
+          ),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Minchi Pro', path: '/pro' },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Minchi Pro"

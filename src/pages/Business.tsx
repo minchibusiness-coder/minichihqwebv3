@@ -7,6 +7,7 @@ import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import {
   BusinessEcosystemWorkflow,
 } from '../components/Illustrations';
+import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const areas = [
   'Sales records and daily closing information',
@@ -40,8 +41,21 @@ export default function Business() {
   return (
     <>
       <Seo
-        title="Minchi Business — Managed business information services"
-        description="A dedicated team that collects, organises and reports your business information so you stay informed and in control."
+        title="Minchi Business | Managed Business Information Services"
+        description="A dedicated Minchi team collects, organises and reports your business information — working alongside your existing team, systems and professionals — so you stay informed and in control."
+        path="/business"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'Minchi Business | Managed Business Information Services',
+            '/business',
+            'A dedicated team that collects, organises and reports your business information so you stay informed and in control.'
+          ),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Minchi Business', path: '/business' },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Minchi Business"

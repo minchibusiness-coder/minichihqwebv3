@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
+import { baseSchemas, webPageSchema } from '../lib/seo';
 
 const LAST_UPDATED = '7 November 2026';
 
@@ -263,6 +265,19 @@ const sections: Section[] = [
 export default function Privacy() {
   return (
     <>
+      <Seo
+        title="Privacy Policy | Minchi"
+        description="How Minchi, by Keenfor (Pvt) Ltd, handles personal information across Minchi Business, Minchi Foods, Minchi Staff, Minchi AI and this website — and the choices you have."
+        path="/privacy"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'Privacy Policy | Minchi',
+            '/privacy',
+            'How Minchi handles personal information and the choices you have.'
+          ),
+        ]}
+      />
       <PageHero eyebrow="Legal" title={<>Privacy Policy.</>} subtitle="What information Minchi Business collects, why we use it, who it is shared with, and the choices you have." />
       <section className="relative pb-24 lg:pb-32">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 lg:px-10">

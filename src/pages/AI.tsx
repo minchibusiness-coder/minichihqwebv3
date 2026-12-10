@@ -6,6 +6,7 @@ import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import { AIIllustration } from '../components/Illustrations';
+import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const audiences = [
   {
@@ -101,8 +102,21 @@ export default function AI() {
   return (
     <>
       <Seo
-        title="Minchi AI — Intelligent analysis on your business data"
-        description="Minchi AI turns organised business information into intelligent analysis, insights and decision support."
+        title="Minchi AI | Intelligent Business Insights"
+        description="Minchi AI analyses your organised business information — ask natural-language questions, get summaries, spot trends and compare performance across periods and locations."
+        path="/ai"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'Minchi AI | Intelligent Business Insights',
+            '/ai',
+            'Minchi AI turns organised business information into intelligent analysis, insights and decision support.'
+          ),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Minchi AI', path: '/ai' },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Minchi AI"

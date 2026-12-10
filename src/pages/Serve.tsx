@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import { ServeScene } from '../components/SceneIllustrations';
+import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const segments = [
   {
@@ -49,8 +50,21 @@ export default function Serve() {
   return (
     <>
       <Seo
-        title="Who We Serve — Minchi"
-        description="Minchi serves hotels, resorts, villas, restaurants, tourism businesses, multi-location groups and investors with a connected business-management ecosystem."
+        title="Who We Serve | Minchi"
+        description="Minchi serves hotels, resorts, villas, restaurants and cafés, tourism and lifestyle businesses, multi-location groups and investors with a connected business management ecosystem."
+        path="/serve"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'Who We Serve | Minchi',
+            '/serve',
+            'Minchi serves hotels, resorts, villas, restaurants and cafés, tourism and lifestyle businesses, multi-location groups and investors.'
+          ),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Who We Serve', path: '/serve' },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="Who we serve"

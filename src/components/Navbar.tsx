@@ -19,7 +19,7 @@ const links = [
 function SolutionsMenu({ onNavigate, layout }: { onNavigate?: () => void; layout: 'desktop' | 'mobile' }) {
   if (layout === 'desktop') {
     return (
-      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0">
+      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
         <div className="w-80 rounded-3xl border border-navy-100 bg-white p-3 shadow-[0_24px_60px_-20px_rgba(21,22,42,0.25)]">
           {solutions.map((s) => (
             <Link
@@ -145,7 +145,12 @@ export default function Navbar() {
 
             <div className="group relative">
               <button
-                className={`relative flex items-center gap-1.5 px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                onFocus={(e) => e.currentTarget.setAttribute('aria-expanded', 'true')}
+                onBlur={(e) => e.currentTarget.setAttribute('aria-expanded', 'false')}
+                className={`relative flex items-center gap-1.5 px-4 py-2 text-sm font-medium outline-none transition-colors duration-300 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-orange ${
                   isSolutionsActive ? 'text-navy-800' : 'text-navy-500 hover:text-navy-800'
                 }`}
               >

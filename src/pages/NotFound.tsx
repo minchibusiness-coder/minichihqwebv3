@@ -5,7 +5,14 @@ import Seo from '../components/Seo';
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[70vh] items-center overflow-hidden pt-32 lg:pt-44 pb-24">
+    <>
+      <Seo
+        title="Page Not Found | Minchi"
+        description="The page you are looking for doesn't exist or has moved."
+        path="/404"
+        robots="noindex, nofollow"
+      />
+      <section className="relative flex min-h-[70vh] items-center overflow-hidden pt-32 lg:pt-44 pb-24">
       <div className="absolute inset-0 grid-bg opacity-50" aria-hidden />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[400px] rounded-full opacity-[0.05] blur-3xl gradient-brand" aria-hidden />
       <div className="relative mx-auto max-w-2xl px-5 sm:px-8 lg:px-10 text-center">
@@ -47,5 +54,6 @@ export default function NotFound() {
         </Reveal>
       </div>
     </section>
+    </>
   );
 }
