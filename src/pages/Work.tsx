@@ -100,26 +100,6 @@ const vacancies: Vacancy[] = [
       'Fluent English; Sinhala and/or Tamil a plus',
     ],
   },
-  {
-    title: 'Growth Associate',
-    team: 'Accelerate Team',
-    type: 'Full-time',
-    location: 'Colombo, Sri Lanka',
-    summary: 'Connect Minchi with businesses, build meaningful partnerships and turn market opportunities into customers.',
-    about: 'Growth Associates are on the front line of Minchi\u2019s expansion. You meet business owners, understand their pain with unorganised information, and show them what the ecosystem can do — then walk with them into their first 90 days.',
-    responsibilities: [
-      'Reach out to and meet prospective businesses across segments we serve',
-      'Run demos and walk owners through the Minchi ecosystem',
-      'Support new clients through onboarding alongside the Operate Team',
-      'Feed market insight back into positioning and product direction',
-    ],
-    lookingFor: [
-      'Confident communicator who enjoys meeting people',
-      'Interest in business operations — hospitality experience a plus',
-      'Self-starter who can build a pipeline from day one',
-      'Fluent English; Sinhala and/or Tamil a plus',
-    ],
-  },
 ];
 
 const APPLICATION_EMAIL = 'minchihq@gmail.com';
