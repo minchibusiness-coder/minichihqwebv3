@@ -41,7 +41,7 @@ const vacancies: Vacancy[] = [
     ],
   },
   {
-    title: 'Information Officer',
+    title: 'Operate Associate',
     team: 'Operate Team',
     type: 'Full-time',
     location: 'Colombo, Sri Lanka',
