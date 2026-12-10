@@ -62,7 +62,7 @@ function BriefcaseIcon(props: { className?: string }) {
 const managementTeam = [
   {
     name: 'Founder & CEO',
-    role: 'Kasun C. Jay',
+    role: 'Chief Executive Officer',
     icon: 'crown',
     isCEO: true,
     bio: 'Sets the vision and overall direction of Minchi — bringing technology and professional services together to refresh how businesses manage information.',
