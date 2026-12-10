@@ -18,16 +18,8 @@ export default function Logo({ className = '', showWordmark = true, variant = 'n
         aria-hidden="true"
       />
       {showWordmark && (
-        <span className={`inline-flex items-center gap-2.5 ${text}`}>
-          <span className="font-display text-xl font-bold tracking-tightest">
-            Minchi HQ
-          </span>
-          <span className="hidden sm:inline-block h-6 w-px bg-current opacity-20" aria-hidden="true" />
-          <span className="hidden sm:inline-flex flex-col leading-tight">
-            <span className="text-[9px] italic tracking-wide opacity-60">
-              A Keenfor Company
-            </span>
-          </span>
+        <span className={`font-display text-xl font-bold tracking-tightest ${text}`}>
+          Minchi HQ
         </span>
       )}
     </span>

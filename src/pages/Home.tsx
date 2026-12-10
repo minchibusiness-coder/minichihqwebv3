@@ -29,13 +29,6 @@ const pillars = [
     dark: false,
   },
   {
-    to: '/iot',
-    badge: 'Minchi IoT',
-    title: 'Connected operations.',
-    body: 'Connected sensors, smart appliances and automated systems for F&B and hospitality — cutting waste, saving energy and delivering faster, more personal guest experiences.',
-    dark: false,
-  },
-  {
     to: '/pro',
     badge: 'Minchi Pro',
     title: 'Independent professional expertise.',
@@ -245,11 +238,11 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The pillars</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The four pillars</span>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                One ecosystem. Five connected parts.
+                One ecosystem. Four connected parts.
               </h2>
             </Reveal>
           </div>
