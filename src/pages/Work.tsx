@@ -24,7 +24,7 @@ const vacancies: Vacancy[] = [
     title: 'Chief Revenue Officer (CRO)',
     team: 'Accelerate Team',
     type: 'Full-time',
-    location: 'Colombo, Sri Lanka',
+    location: 'Galle, Sri Lanka',
     summary: 'Lead growth, partnerships and revenue as Minchi scales into its next chapter — building the network that connects Minchi with businesses.',
     about: 'As CRO you own the growth engine of Minchi. You will head the Accelerate Team, set the go-to-market strategy, and build the partnerships that bring the ecosystem to more businesses — while working directly with the CEO on how Minchi scales.',
     responsibilities: [
