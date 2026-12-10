@@ -96,7 +96,7 @@ const managementTeam = [
 
 const CEO_PROFILE: Leader = {
   name: 'Founder & CEO',
-  role: ' Executive Officer',
+  role: 'Chief Executive Officer',
   icon: 'crown',
   fullBio:
     'Sets the vision and overall direction of Minchi — bringing technology and professional services together to refresh how businesses manage information. From the first service in 2023 through every product since, the CEO has led Minchi step by step: building the operations team, shaping the ecosystem, and keeping every product aligned around one goal — a better way to manage business.',
