@@ -43,7 +43,7 @@ const vacancies: Vacancy[] = [
   {
     title: 'Operate Associate',
     team: 'Operate Team',
-    type: 'Full-time',
+    type: 'Part-time',
     location: 'Galle, Sri Lanka (Hybrid)',
     summary: 'Work directly with businesses — gathering records, verifying data and preparing the organised reports Minchi is known for.',
     about: 'Operate Associates are the heart of the Operate Team and the reason Minchi clients trust their records. You work directly with businesses — on-site and remote — turning scattered documents into organised, verified information their professionals can rely on.',
