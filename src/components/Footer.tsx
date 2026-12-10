@@ -11,6 +11,7 @@ const columns = [
       { label: 'Minchi Apps', to: '/apps' },
       { label: 'Minchi Pro', to: '/pro' },
       { label: 'Minchi AI', to: '/ai' },
+      { label: 'Minchi IoT', to: '/iot' },
     ],
   },
   {

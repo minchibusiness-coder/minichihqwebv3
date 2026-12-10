@@ -65,7 +65,13 @@ export default function IoT() {
         title={<>Your business, connected.</>}
         subtitle="Connected sensors, smart appliances and automated systems that help food & beverage and hospitality businesses cut waste, save energy and deliver faster, more personal guest experiences."
         cta={{ label: 'Talk to Our Team', to: '/contact' }}
-      />
+      >
+        <Reveal delay={4}>
+          <div className="mt-0 max-w-none">
+            <IoTIllustration className="w-full" />
+          </div>
+        </Reveal>
+      </PageHero>
 
       {/* ===== What it does ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">
