@@ -84,7 +84,7 @@ const vacancies: Vacancy[] = [
     title: 'Growth Associate',
     team: 'Accelerate Team',
     type: 'Full-time',
-    location: 'Colombo, Sri Lanka',
+    location: 'Galle, Sri Lanka',
     summary: 'Connect Minchi with businesses, build meaningful partnerships and turn market opportunities into customers.',
     about: 'Growth Associates are on the front line of Minchi\u2019s expansion. You meet business owners, understand their pain with unorganised information, and show them what the ecosystem can do — then walk with them into their first 28 days.',
     responsibilities: [
