@@ -19,6 +19,7 @@ const columns = [
       { label: 'Who We Serve', to: '/serve' },
       { label: 'How It Works', to: '/how-it-works' },
       { label: 'About Us', to: '/about' },
+      { label: 'Work With Us', to: '/work' },
       { label: 'Contact Us', to: '/contact' },
     ],
   },
