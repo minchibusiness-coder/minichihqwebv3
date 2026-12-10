@@ -24,7 +24,7 @@ export default function Logo({ className = '', showWordmark = true, variant = 'n
           </span>
           <span className="hidden sm:inline-block h-6 w-px bg-current opacity-20" aria-hidden="true" />
           <span className="hidden sm:inline-flex flex-col leading-tight">
-            <span className="text-[9px] italic tracking-wide opacity-60">
+            <span className="text-[9px] tracking-wide opacity-60">
               A Keenfor Company
             </span>
           </span>
