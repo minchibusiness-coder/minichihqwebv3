@@ -9,6 +9,7 @@ import Business from './pages/Business';
 import About from './pages/About';
 import Pro from './pages/Pro';
 import AI from './pages/AI';
+import IoT from './pages/IoT';
 import How from './pages/How';
 import Contact from './pages/Contact';
 import Work from './pages/Work';
@@ -30,6 +31,7 @@ export default function App() {
             <Route path="/business" element={<Business />} />
             <Route path="/pro" element={<Pro />} />
             <Route path="/ai" element={<AI />} />
+            <Route path="/iot" element={<IoT />} />
             <Route path="/how" element={<Navigate to="/how-it-works" replace />} />
             <Route path="/how-it-works" element={<How />} />
             <Route path="/about" element={<About />} />

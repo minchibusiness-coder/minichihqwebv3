@@ -21,6 +21,12 @@ const items = [
     dark: false,
   },
   {
+    to: '/iot',
+    name: 'Minchi IoT',
+    desc: 'Connected sensors and smart systems — cut waste, save energy, delight guests.',
+    dark: false,
+  },
+  {
     to: '/pro',
     name: 'Minchi Pro',
     desc: 'Independent professionals — accounting, audit, tax, legal, HR and advisory.',
@@ -39,11 +45,11 @@ export default function SolutionCrossLinks() {
           </Reveal>
           <Reveal delay={1}>
             <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-              Four connected parts. One ecosystem.
+              Five connected parts. One ecosystem.
             </h2>
           </Reveal>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {items.map((item, i) => {
             const active = pathname === item.to;
             return (

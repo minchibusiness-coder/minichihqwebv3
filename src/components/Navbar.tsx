@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck, RadioTower } from 'lucide-react';
 import Logo from './Logo';
 
 const solutions = [
   { label: 'Minchi Apps', to: '/apps', icon: LayoutGrid, desc: 'You manage your business' },
   { label: 'Minchi Business', to: '/business', icon: Building2, desc: 'We manage your information' },
   { label: 'Minchi AI', to: '/ai', icon: Sparkles, desc: 'Ask your business. Get answers.' },
+  { label: 'Minchi IoT', to: '/iot', icon: RadioTower, desc: 'Sensors, savings & smart service' },
   { label: 'Minchi Pro', to: '/pro', icon: BadgeCheck, desc: 'Professionals, connected' },
 ];
 
@@ -17,10 +18,10 @@ const links = [
   { label: 'Contact', to: '/contact' },
 ];
 
-function SolutionsMenu({ onNavigate, layout }: { onNavigate?: () => void; layout: 'desktop' | 'mobile' }) {
+function SolutionsMenu({ onNavigate, layout }: { onNavigate: () => void; layout: 'desktop' | 'mobile' }) {
   if (layout === 'desktop') {
     return (
-      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
+      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3">
         <div className="w-80 rounded-3xl border border-navy-100 bg-white p-3 shadow-[0_24px_60px_-20px_rgba(21,22,42,0.25)]">
           {solutions.map((s) => (
             <Link
@@ -65,6 +66,7 @@ function SolutionsMenu({ onNavigate, layout }: { onNavigate?: () => void; layout
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const location = useLocation();
 
@@ -77,6 +79,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    setSolutionsOpen(false);
     setMobileSolutionsOpen(false);
   }, [location.pathname]);
 
@@ -87,7 +90,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isSolutionsActive = ['/apps', '/business', '/ai', '/pro'].some((p) =>
+  const isSolutionsActive = ['/apps', '/business', '/ai', '/iot', '/pro'].some((p) =>
     location.pathname.startsWith(p)
   );
 
@@ -144,26 +147,37 @@ export default function Navbar() {
               )}
             </NavLink>
 
-            <div className="group relative">
+            <div
+              className="relative"
+              onMouseEnter={() => setSolutionsOpen(true)}
+              onMouseLeave={() => setSolutionsOpen(false)}
+            >
               <button
                 type="button"
                 aria-haspopup="menu"
-                aria-expanded="false"
-                onFocus={(e) => e.currentTarget.setAttribute('aria-expanded', 'true')}
-                onBlur={(e) => e.currentTarget.setAttribute('aria-expanded', 'false')}
+                aria-expanded={solutionsOpen}
+                onClick={() => setSolutionsOpen((v) => !v)}
                 className={`relative flex items-center gap-1.5 px-4 py-2 text-sm font-medium outline-none transition-colors duration-300 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-orange ${
                   isSolutionsActive ? 'text-navy-800' : 'text-navy-500 hover:text-navy-800'
                 }`}
               >
                 Solutions
-                <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${solutionsOpen ? 'rotate-180' : ''}`} />
                 <span
                   className={`absolute left-4 right-4 -bottom-px h-px gradient-brand transition-transform duration-300 origin-left ${
                     isSolutionsActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
               </button>
-              <SolutionsMenu layout="desktop" />
+              <div
+                className={`transition-all duration-300 ${
+                  solutionsOpen
+                    ? 'opacity-100 visible translate-y-0'
+                    : 'opacity-0 invisible -translate-y-1'
+                }`}
+              >
+                <SolutionsMenu layout="desktop" onNavigate={() => setSolutionsOpen(false)} />
+              </div>
             </div>
 
             {links.map((l) => (
@@ -258,7 +272,7 @@ export default function Navbar() {
               mobileSolutionsOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
             }`}
           >
-            <SolutionsMenu layout="mobile" />
+            <SolutionsMenu layout="mobile" onNavigate={() => setMobileSolutionsOpen(false)} />
           </div>
 
           {links.map((l) => (
